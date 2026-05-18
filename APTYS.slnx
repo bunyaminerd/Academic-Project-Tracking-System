@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="APTYS.API/APTYS.API.csproj" />
+  <Project Path="APTYS.Core/APTYS.Core.csproj" />
+  <Project Path="APTYS.Infrastructure/APTYS.Infrastructure.csproj" />
+</Solution>

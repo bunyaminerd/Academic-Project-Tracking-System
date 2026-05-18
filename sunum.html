@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APTYS — Bitirme Projesi Sunum</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1e3a5f;
+    --primary-light: #2c5282;
+    --accent: #c6923a;
+    --green: #22c55e;
+    --green-dark: #16a34a;
+    --orange: #f97316;
+    --red: #ef4444;
+    --purple: #8b5cf6;
+    --blue: #3b82f6;
+    --bg: #f0f4f8;
+    --card: rgba(255,255,255,0.92);
+    --text: #1a202c;
+    --text-muted: #64748b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow: hidden;
+    height: 100vh;
+  }
+
+  /* ─── SLIDE CONTAINER ─── */
+  .slides-wrapper {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 80px;
+    opacity: 0;
+    transform: translateX(60px);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+    visibility: hidden;
+  }
+  .slide.active {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: all;
+    visibility: visible;
+  }
+  .slide.prev {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+
+  /* ─── NAVIGATION ─── */
+  .nav-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 56px;
+    background: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    z-index: 100;
+    box-shadow: 0 -2px 20px rgba(0,0,0,0.15);
+  }
+  .nav-bar button {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    padding: 8px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .nav-bar button:hover { background: rgba(255,255,255,0.25); }
+  .nav-bar button:disabled { opacity: 0.3; cursor: default; }
+  .nav-counter {
+    color: rgba(255,255,255,0.7);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+  }
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent), #e6a84d);
+    transition: width 0.5s ease;
+    z-index: 101;
+  }
+
+  /* ─── TYPOGRAPHY ─── */
+  .slide-title {
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+  }
+  .slide-subtitle {
+    font-size: 18px;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+    font-weight: 400;
+  }
+  .section-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 16px;
+  }
+
+  /* ─── COVER SLIDE ─── */
+  .cover {
+    background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 50%, #1e3a5f 100%);
+    color: white;
+    text-align: center;
+  }
+  .cover .slide-title { color: white; font-size: 56px; margin-bottom: 0; }
+  .cover .aptys-logo {
+    font-size: 80px;
+    font-weight: 900;
+    letter-spacing: 12px;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, #fff 0%, #c6923a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .cover .cover-subtitle {
+    font-size: 22px;
+    color: rgba(255,255,255,0.8);
+    font-weight: 300;
+    margin-bottom: 48px;
+  }
+  .cover .cover-divider {
+    width: 80px;
+    height: 3px;
+    background: var(--accent);
+    margin: 0 auto 32px;
+    border-radius: 2px;
+  }
+  .cover .cover-info {
+    font-size: 16px;
+    color: rgba(255,255,255,0.6);
+    line-height: 2;
+  }
+  .cover .cover-info strong { color: rgba(255,255,255,0.9); }
+  .cover .cover-date {
+    margin-top: 48px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 500;
+  }
+
+  /* ─── GANTT SLIDE ─── */
+  .gantt-container {
+    width: 100%;
+    max-width: 1100px;
+  }
+  .gantt-phases {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 24px;
+    justify-content: center;
+  }
+  .phase-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: rgba(0,0,0,0.04);
+  }
+  .phase-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+  .gantt-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 4px;
+    font-size: 13px;
+  }
+  .gantt-table th {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    font-weight: 600;
+    padding: 8px 12px;
+    text-align: left;
+  }
+  .gantt-table td {
+    padding: 10px 12px;
+    background: white;
+    vertical-align: middle;
+  }
+  .gantt-table tr td:first-child { border-radius: 8px 0 0 8px; }
+  .gantt-table tr td:last-child { border-radius: 0 8px 8px 0; }
+  .gantt-row { transition: all 0.2s; }
+  .gantt-row.done td { opacity: 0.95; }
+  .gantt-row.current td {
+    background: #fff7ed;
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+  .gantt-row.future td { opacity: 0.45; }
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 12px;
+  }
+  .status-done { background: #dcfce7; color: #166534; }
+  .status-current { background: #fed7aa; color: #9a3412; }
+  .status-future { background: #f1f5f9; color: #94a3b8; }
+  .today-marker {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 12px;
+    margin-left: 4px;
+    animation: pulse-marker 2s infinite;
+  }
+  @keyframes pulse-marker {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(198, 146, 58, 0.6); }
+    50% { box-shadow: 0 0 0 6px rgba(198, 146, 58, 0); }
+  }
+  .phase-col {
+    width: 8px;
+    border-radius: 4px !important;
+    padding: 0 !important;
+  }
+
+  /* ─── ARCHITECTURE SLIDE ─── */
+  .arch-grid {
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr;
+    gap: 0;
+    max-width: 1000px;
+    width: 100%;
+    align-items: center;
+  }
+  .arch-side {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .arch-arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .arch-arrow svg {
+    width: 40px;
+    height: 40px;
+    color: var(--accent);
+  }
+  .arch-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 24px;
+    border-left: 4px solid;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .arch-card h4 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .arch-card p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .arch-card .tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .tech-tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 6px;
+    background: rgba(0,0,0,0.05);
+    color: var(--text-muted);
+  }
+
+  /* ─── DETAIL CARDS ─── */
+  .detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    max-width: 1000px;
+    width: 100%;
+  }
+  .detail-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border-top: 4px solid;
+  }
+  .detail-card h4 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .detail-card ul {
+    list-style: none;
+    padding: 0;
+  }
+  .detail-card ul li {
+    font-size: 14px;
+    color: var(--text-muted);
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    line-height: 1.5;
+  }
+  .detail-card ul li:last-child { border-bottom: none; }
+  .check { color: var(--green); font-weight: 700; }
+
+  /* ─── DEMO SLIDE ─── */
+  .demo-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1000px;
+    width: 100%;
+  }
+  .demo-step {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    transition: transform 0.2s;
+  }
+  .demo-step:hover { transform: translateY(-4px); }
+  .demo-step .step-num {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    font-size: 20px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+  }
+  .demo-step h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+  .demo-step p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .demo-url {
+    margin-top: 24px;
+    text-align: center;
+  }
+  .demo-url a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    padding: 14px 32px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.2s;
+  }
+  .demo-url a:hover { background: var(--primary-light); transform: translateY(-2px); }
+
+  /* ─── DB SLIDE ─── */
+  .db-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    max-width: 1000px;
+    width: 100%;
+  }
+  .db-table-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border-left: 4px solid;
+  }
+  .db-table-card h4 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .db-table-card p {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .db-table-card .db-status {
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 8px;
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 8px;
+  }
+
+  /* ─── NEXT STEPS SLIDE ─── */
+  .timeline {
+    max-width: 800px;
+    width: 100%;
+    position: relative;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 24px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--green), var(--accent), var(--text-muted));
+    border-radius: 2px;
+  }
+  .timeline-item {
+    display: flex;
+    gap: 24px;
+    padding: 16px 0;
+    position: relative;
+  }
+  .timeline-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 4px;
+    z-index: 1;
+    margin-left: 17px;
+  }
+  .timeline-content h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+  .timeline-content p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .timeline-content .timeline-date {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  /* ─── END SLIDE ─── */
+  .end-slide {
+    background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%);
+    color: white;
+    text-align: center;
+  }
+  .end-slide .slide-title { color: white; }
+  .end-slide p { color: rgba(255,255,255,0.7); font-size: 18px; }
+
+  /* ─── FULL WIDTH SLIDE ─── */
+  .slide.full-width { padding: 40px 40px 72px; }
+
+  /* ─── SCROLLABLE ─── */
+  .slide-scroll {
+    overflow-y: auto;
+    max-height: calc(100vh - 130px);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-right: 8px;
+  }
+  .slide-scroll::-webkit-scrollbar { width: 4px; }
+  .slide-scroll::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="slides-wrapper" id="slidesWrapper">
+
+  <!-- ═══════════ SLIDE 1: COVER ═══════════ -->
+  <div class="slide cover active" data-index="0">
+    <div class="aptys-logo">APTYS</div>
+    <div class="cover-subtitle">Akademik Proje Takip ve Yönetim Sistemi</div>
+    <div class="cover-divider"></div>
+    <div class="cover-info">
+      <strong>Kütahya Sağlık Bilimleri Üniversitesi</strong><br>
+      Bitirme Projesi — İlerleme Sunumu
+    </div>
+    <div class="cover-date">27 Şubat 2026</div>
+  </div>
+
+  <!-- ═══════════ SLIDE 2: GANTT CHART ═══════════ -->
+  <div class="slide full-width" data-index="1">
+    <div class="section-label">Proje Takvimi</div>
+    <div class="slide-title" style="font-size:32px; margin-bottom:8px;">Gantt Çizelgesi — Şu An Neredeyiz?</div>
+    <div class="slide-subtitle" style="margin-bottom:20px;">
+      Bugün: <strong style="color:var(--accent)">27 Şubat 2026</strong> — Kullanıcı Yönetimi Modülü tamamlanmak üzere
+    </div>
+    <div class="gantt-container">
+      <div class="gantt-phases">
+        <div class="phase-badge"><div class="phase-dot" style="background:var(--blue)"></div> Planlama ve Analiz</div>
+        <div class="phase-badge"><div class="phase-dot" style="background:var(--orange)"></div> Altyapı ve Ortam</div>
+        <div class="phase-badge"><div class="phase-dot" style="background:var(--green)"></div> Modüler Geliştirme</div>
+        <div class="phase-badge"><div class="phase-dot" style="background:var(--red)"></div> Test ve Entegrasyon</div>
+        <div class="phase-badge"><div class="phase-dot" style="background:var(--purple)"></div> Dağıtım</div>
+      </div>
+      <div class="slide-scroll">
+      <table class="gantt-table">
+        <thead>
+          <tr>
+            <th style="width:4px"></th>
+            <th>Görev</th>
+            <th>Tarih Aralığı</th>
+            <th>Durum</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- PLANLAMA VE ANALİZ -->
+          <tr class="gantt-row done">
+            <td class="phase-col" style="background:var(--blue)"></td>
+            <td><strong>Gereksinimlerin Analizi</strong></td>
+            <td>15 – 18 Ocak</td>
+            <td><span class="status-badge status-done">✓ Tamamlandı</span></td>
+          </tr>
+          <tr class="gantt-row done">
+            <td class="phase-col" style="background:var(--blue)"></td>
+            <td><strong>Kullanıcı Senaryoları</strong></td>
+            <td>18 – 22 Ocak</td>
+            <td><span class="status-badge status-done">✓ Tamamlandı</span></td>
+          </tr>
+          <tr class="gantt-row done">
+            <td class="phase-col" style="background:var(--blue)"></td>
+            <td><strong>Mimari Tasarım</strong></td>
+            <td>22 – 23 Ocak</td>
+            <td><span class="status-badge status-done">✓ Tamamlandı</span></td>
+          </tr>
+          <tr class="gantt-row done">
+            <td class="phase-col" style="background:var(--blue)"></td>
+            <td><strong>Veritabanı Tasarımı</strong></td>
+            <td>24 – 25 Ocak</td>
+            <td><span class="status-badge status-done">✓ Tamamlandı</span></td>
+          </tr>
+          <!-- ALTYAPI VE ORTAM -->
+          <tr class="gantt-row done">
+            <td class="phase-col" style="background:var(--orange)"></td>
+            <td><strong>Sürüm Kontrol Sistemi</strong></td>
+            <td>1 – 3 Şubat</td>
+            <td><span class="status-badge status-done">✓ Tamamlandı</span></td>
+          </tr>
+          <tr class="gantt-row done">
+            <td class="phase-col" style="background:var(--orange)"></td>
+            <td><strong>Geliştirme Ortamı</strong></td>
+            <td>2 – 5 Şubat</td>
+            <td><span class="status-badge status-done">✓ Tamamlandı</span></td>
+          </tr>
+          <tr class="gantt-row done">
+            <td class="phase-col" style="background:var(--orange)"></td>
+            <td><strong>EF Core Yapılandırması</strong></td>
+            <td>4 – 7 Şubat</td>
+            <td><span class="status-badge status-done">✓ Tamamlandı</span></td>
+          </tr>
+          <tr class="gantt-row done">
+            <td class="phase-col" style="background:var(--orange)"></td>
+            <td><strong>Güvenlik Altyapısı</strong></td>
+            <td>6 – 10 Şubat</td>
+            <td><span class="status-badge status-done">✓ Tamamlandı</span></td>
+          </tr>
+          <!-- MODÜLER GELİŞTİRME -->
+          <tr class="gantt-row current">
+            <td class="phase-col" style="background:var(--green)"></td>
+            <td><strong>Kullanıcı Yönetimi Modülü</strong> <span class="today-marker">BUGÜN</span></td>
+            <td>11 – 28 Şubat</td>
+            <td><span class="status-badge status-current">● Tamamlanıyor</span></td>
+          </tr>
+          <tr class="gantt-row future">
+            <td class="phase-col" style="background:var(--green)"></td>
+            <td><strong>Proje Başvuru Modülü</strong></td>
+            <td>1 – 20 Mart</td>
+            <td><span class="status-badge status-future">○ Planlandı</span></td>
+          </tr>
+          <tr class="gantt-row future">
+            <td class="phase-col" style="background:var(--green)"></td>
+            <td><strong>İletme & Rapor Modülü</strong></td>
+            <td>21 Mart – 5 Nisan</td>
+            <td><span class="status-badge status-future">○ Planlandı</span></td>
+          </tr>
+          <tr class="gantt-row future">
+            <td class="phase-col" style="background:var(--green)"></td>
+            <td><strong>Dosya Yönetimi Modülü</strong></td>
+            <td>1 – 15 Nisan</td>
+            <td><span class="status-badge status-future">○ Planlandı</span></td>
+          </tr>
+          <tr class="gantt-row future">
+            <td class="phase-col" style="background:var(--green)"></td>
+            <td><strong>Geri Bildirim Modülü</strong></td>
+            <td>10 – 25 Nisan</td>
+            <td><span class="status-badge status-future">○ Planlandı</span></td>
+          </tr>
+          <tr class="gantt-row future">
+            <td class="phase-col" style="background:var(--green)"></td>
+            <td><strong>Bildirim & E-posta Modülü</strong></td>
+            <td>20 Nisan – 30 Nisan</td>
+            <td><span class="status-badge status-future">○ Planlandı</span></td>
+          </tr>
+          <!-- TEST VE ENTEGRASYON -->
+          <tr class="gantt-row future">
+            <td class="phase-col" style="background:var(--red)"></td>
+            <td><strong>Fonksiyonel Testler</strong></td>
+            <td>1 – 5 Mayıs</td>
+            <td><span class="status-badge status-future">○ Planlandı</span></td>
+          </tr>
+          <tr class="gantt-row future">
+            <td class="phase-col" style="background:var(--red)"></td>
+            <td><strong>Güvenlik Testleri</strong></td>
+            <td>3 – 8 Mayıs</td>
+            <td><span class="status-badge status-future">○ Planlandı</span></td>
+          </tr>
+          <!-- DAĞITIM -->
+          <tr class="gantt-row future">
+            <td class="phase-col" style="background:var(--purple)"></td>
+            <td><strong>Sunucu Yapılandırması</strong></td>
+            <td>5 – 10 Mayıs</td>
+            <td><span class="status-badge status-future">○ Planlandı</span></td>
+          </tr>
+          <tr class="gantt-row future">
+            <td class="phase-col" style="background:var(--purple)"></td>
+            <td><strong>Web Sunucu Konfigürasyonu</strong></td>
+            <td>11 – 15 Mayıs</td>
+            <td><span class="status-badge status-future">○ Planlandı</span></td>
+          </tr>
+          <tr class="gantt-row future">
+            <td class="phase-col" style="background:var(--purple)"></td>
+            <td><strong>Canlı Ortama Aktarım</strong></td>
+            <td>16 – 20 Mayıs</td>
+            <td><span class="status-badge status-future">○ Planlandı</span></td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ SLIDE 3: ARCHITECTURE ═══════════ -->
+  <div class="slide" data-index="2">
+    <div class="section-label">Sistem Mimarisi</div>
+    <div class="slide-title" style="font-size:32px;">Clean Architecture — Katmanlı Yapı</div>
+    <div class="slide-subtitle">Bağımsız, test edilebilir ve ölçeklenebilir tasarım</div>
+    <div class="arch-grid">
+      <div class="arch-side">
+        <div class="arch-card" style="border-color: var(--blue);">
+          <h4 style="color:var(--blue)">🖥️ Frontend — React</h4>
+          <p>Kullanıcı arayüzü, routing, form yönetimi ve API iletişimi</p>
+          <div class="tech-tags">
+            <span class="tech-tag">React 19</span>
+            <span class="tech-tag">TypeScript</span>
+            <span class="tech-tag">Vite 7</span>
+            <span class="tech-tag">Axios</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="arch-arrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+        HTTP
+      </div>
+
+      <div class="arch-side">
+        <div class="arch-card" style="border-color: var(--green);">
+          <h4 style="color:var(--green)">🌐 API Katmanı</h4>
+          <p>RESTful endpoint'ler, CORS, JWT middleware, DI yapılandırması</p>
+          <div class="tech-tags">
+            <span class="tech-tag">ASP.NET Core</span>
+            <span class="tech-tag">Controllers</span>
+          </div>
+        </div>
+        <div class="arch-card" style="border-color: var(--accent);">
+          <h4 style="color:var(--accent)">💎 Core Katmanı</h4>
+          <p>İş kuralları, entity'ler, DTO'lar, interface'ler — sıfır bağımlılık</p>
+          <div class="tech-tags">
+            <span class="tech-tag">Entities</span>
+            <span class="tech-tag">DTOs</span>
+            <span class="tech-tag">Interfaces</span>
+          </div>
+        </div>
+        <div class="arch-card" style="border-color: var(--purple);">
+          <h4 style="color:var(--purple)">⚙️ Infrastructure Katmanı</h4>
+          <p>EF Core, PostgreSQL bağlantısı, Identity, JWT token üretimi</p>
+          <div class="tech-tags">
+            <span class="tech-tag">EF Core</span>
+            <span class="tech-tag">PostgreSQL</span>
+            <span class="tech-tag">Identity</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ SLIDE 4: TAMAMLANAN FAZLAR ═══════════ -->
+  <div class="slide" data-index="3">
+    <div class="section-label">Tamamlanan İşler</div>
+    <div class="slide-title" style="font-size:32px;">Faz 1 & 2 — Ne Yapıldı?</div>
+    <div class="slide-subtitle">Altyapı, veritabanı ve tam kimlik doğrulama sistemi</div>
+    <div class="detail-grid">
+      <div class="detail-card" style="border-color: var(--blue);">
+        <h4>📋 Planlama ve Analiz</h4>
+        <ul>
+          <li><span class="check">✓</span> Kullanıcı gereksinimleri belirlendi (Öğrenci, Danışman, Admin)</li>
+          <li><span class="check">✓</span> Use-case senaryoları oluşturuldu</li>
+          <li><span class="check">✓</span> Clean Architecture mimarisi tasarlandı</li>
+          <li><span class="check">✓</span> PostgreSQL veritabanı şeması tasarlandı</li>
+        </ul>
+      </div>
+      <div class="detail-card" style="border-color: var(--orange);">
+        <h4>🔧 Altyapı Kurulumu</h4>
+        <ul>
+          <li><span class="check">✓</span> Git sürüm kontrol sistemi kuruldu</li>
+          <li><span class="check">✓</span> .NET 10 + React + Vite geliştirme ortamı</li>
+          <li><span class="check">✓</span> EF Core + PostgreSQL yapılandırması (Code-First)</li>
+          <li><span class="check">✓</span> JWT + Identity güvenlik altyapısı</li>
+        </ul>
+      </div>
+      <div class="detail-card" style="border-color: var(--green);">
+        <h4>👤 Kullanıcı Yönetimi (Backend)</h4>
+        <ul>
+          <li><span class="check">✓</span> Kayıt endpoint'i (otomatik Student rolü atama)</li>
+          <li><span class="check">✓</span> Giriş endpoint'i (JWT token üretimi)</li>
+          <li><span class="check">✓</span> 3 rol: Student, Advisor, Admin (seed data)</li>
+          <li><span class="check">✓</span> Token doğrulama middleware'i</li>
+        </ul>
+      </div>
+      <div class="detail-card" style="border-color: var(--accent);">
+        <h4>🖥️ Kullanıcı Yönetimi (Frontend)</h4>
+        <ul>
+          <li><span class="check">✓</span> Giriş ve kayıt sayfaları (form validasyonları)</li>
+          <li><span class="check">✓</span> AuthContext — global oturum yönetimi</li>
+          <li><span class="check">✓</span> ProtectedRoute — sayfa koruması</li>
+          <li><span class="check">✓</span> Dashboard — kullanıcı bilgileri gösterimi</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ SLIDE 5: JWT FLOW ═══════════ -->
+  <div class="slide" data-index="4">
+    <div class="section-label">Güvenlik Mimarisi</div>
+    <div class="slide-title" style="font-size:32px;">JWT Kimlik Doğrulama Akışı</div>
+    <div class="slide-subtitle">Token bazlı, durumsuz (stateless) kimlik doğrulama</div>
+    <div class="demo-steps">
+      <div class="demo-step">
+        <div class="step-num">1</div>
+        <h4>Kullanıcı Giriş Yapar</h4>
+        <p>Email ve şifre ile <code>POST /api/auth/login</code> endpoint'ine istek gönderilir</p>
+      </div>
+      <div class="demo-step">
+        <div class="step-num">2</div>
+        <h4>Token Üretilir</h4>
+        <p>Sunucu şifreyi doğrular, kullanıcı bilgilerini (ID, Email, Ad, Rol) içeren JWT token üretir</p>
+      </div>
+      <div class="demo-step">
+        <div class="step-num">3</div>
+        <h4>Her İstekte Token</h4>
+        <p>Frontend, Axios interceptor ile her API isteğine <code>Bearer Token</code> header'ı ekler</p>
+      </div>
+    </div>
+    <div style="margin-top: 32px; max-width: 800px; background: var(--card); border-radius: 16px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.06);">
+      <div style="font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px;">Token İçeriği (Claims)</div>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+        <div style="text-align:center; padding: 12px; background: rgba(30,58,95,0.04); border-radius: 10px;">
+          <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 4px;">sub (Kullanıcı ID)</div>
+          <div style="font-size: 13px; font-weight: 600; font-family: monospace;">69cadcd2-6d99...</div>
+        </div>
+        <div style="text-align:center; padding: 12px; background: rgba(30,58,95,0.04); border-radius: 10px;">
+          <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 4px;">email</div>
+          <div style="font-size: 13px; font-weight: 600;">test@test.com</div>
+        </div>
+        <div style="text-align:center; padding: 12px; background: rgba(30,58,95,0.04); border-radius: 10px;">
+          <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 4px;">role</div>
+          <div style="font-size: 13px; font-weight: 600; color: var(--green);">Student</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ SLIDE 6: CANLI DEMO ═══════════ -->
+  <div class="slide" data-index="5">
+    <div class="section-label">Canlı Gösteri</div>
+    <div class="slide-title" style="font-size:32px;">Canlı Demo — Sistemi Görelim</div>
+    <div class="slide-subtitle">Şu anda çalışan sistemi adım adım gösteriyorum</div>
+    <div class="demo-steps">
+      <div class="demo-step" style="border-top: 4px solid var(--blue);">
+        <div class="step-num" style="background:var(--blue)">1</div>
+        <h4>Kayıt Sayfası</h4>
+        <p>Yeni bir öğrenci hesabı oluşturup sistemin kayıt akışını gösteriyorum</p>
+      </div>
+      <div class="demo-step" style="border-top: 4px solid var(--green);">
+        <div class="step-num" style="background:var(--green)">2</div>
+        <h4>Giriş Yapma</h4>
+        <p>Oluşturulan hesapla giriş yapıp JWT token'ın nasıl üretildiğini gösteriyorum</p>
+      </div>
+      <div class="demo-step" style="border-top: 4px solid var(--accent);">
+        <div class="step-num" style="background:var(--accent)">3</div>
+        <h4>Dashboard</h4>
+        <p>Kullanıcı bilgileri, rol gösterimi ve korumalı sayfa yapısını gösteriyorum</p>
+      </div>
+    </div>
+    <div class="demo-url">
+      <a href="http://localhost:5173" target="_blank">
+        🚀 Uygulamayı Aç — localhost:5173
+      </a>
+    </div>
+    <div style="margin-top: 20px; font-size: 13px; color: var(--text-muted); text-align: center;">
+      <strong>Test Hesabı:</strong> test@test.com / Test123! &nbsp;•&nbsp; 
+      <strong>Backend:</strong> http://localhost:5016
+    </div>
+  </div>
+
+  <!-- ═══════════ SLIDE 7: DATABASE ═══════════ -->
+  <div class="slide full-width" data-index="6">
+    <div class="section-label">Veritabanı</div>
+    <div class="slide-title" style="font-size:32px;">PostgreSQL — Veritabanı Tasarımı</div>
+    <div class="slide-subtitle">ASP.NET Identity + Code-First Migration</div>
+    <div class="db-grid">
+      <div class="db-table-card" style="border-color: var(--green);">
+        <h4>👤 Kullanicilar</h4>
+        <p>Tüm kullanıcı bilgileri: ID, AdSoyad, Email, PasswordHash, SecurityStamp ve diğer Identity alanları</p>
+        <div class="db-status" style="background:#dcfce7; color:#166534;">Aktif — 15 sütun</div>
+      </div>
+      <div class="db-table-card" style="border-color: var(--green);">
+        <h4>🏷️ Roller</h4>
+        <p>Sistem rolleri: Student (Öğrenci), Advisor (Danışman), Admin (Yönetici)</p>
+        <div class="db-status" style="background:#dcfce7; color:#166534;">Aktif — 4 sütun</div>
+      </div>
+      <div class="db-table-card" style="border-color: var(--green);">
+        <h4>🔗 KullaniciRolleri</h4>
+        <p>Kullanıcı-rol ilişkisi (N:N). Hangi kullanıcının hangi rolde olduğunu tutar</p>
+        <div class="db-status" style="background:#dcfce7; color:#166534;">Aktif — 2 sütun</div>
+      </div>
+      <div class="db-table-card" style="border-color: var(--text-muted);">
+        <h4>📋 KullaniciYetkileri</h4>
+        <p>Kullanıcıya özel claim'ler. Identity framework altyapı tablosu</p>
+        <div class="db-status" style="background:#f1f5f9; color:#94a3b8;">Framework tablosu</div>
+      </div>
+      <div class="db-table-card" style="border-color: var(--text-muted);">
+        <h4>📋 RolYetkileri</h4>
+        <p>Role özel claim'ler. Identity framework altyapı tablosu</p>
+        <div class="db-status" style="background:#f1f5f9; color:#94a3b8;">Framework tablosu</div>
+      </div>
+      <div class="db-table-card" style="border-color: var(--text-muted);">
+        <h4>🔑 HariciGirisler</h4>
+        <p>Harici giriş sağlayıcıları (Google vb.). Framework altyapı tablosu</p>
+        <div class="db-status" style="background:#f1f5f9; color:#94a3b8;">Framework tablosu</div>
+      </div>
+    </div>
+    <div style="margin-top: 20px; font-size: 13px; color: var(--text-muted); text-align:center; max-width: 800px;">
+      <strong>Not:</strong> Gri tablolar ASP.NET Identity framework'ünün <code>IdentityDbContext</code> kullanıldığında otomatik oluşturduğu altyapı tablolarıdır. Proje kapsamında aktif kullanılmamaktadır.
+    </div>
+  </div>
+
+  <!-- ═══════════ SLIDE 8: SONRAKI ADIMLAR ═══════════ -->
+  <div class="slide" data-index="7">
+    <div class="section-label">Yol Haritası</div>
+    <div class="slide-title" style="font-size:32px;">Sonraki Adımlar</div>
+    <div class="slide-subtitle">Mart — Mayıs 2026 planlaması</div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background: var(--green);"></div>
+        <div class="timeline-content">
+          <div class="timeline-date">1 – 20 Mart</div>
+          <h4>Proje Başvuru Modülü</h4>
+          <p>Proje entity, öğrenci başvuru sistemi, danışman onay/red paneli</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background: var(--green);"></div>
+        <div class="timeline-content">
+          <div class="timeline-date">21 Mart – 5 Nisan</div>
+          <h4>İletme & Rapor Modülü</h4>
+          <p>Proje ilerleme raporları, dönemlik teslimatlar</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background: var(--green);"></div>
+        <div class="timeline-content">
+          <div class="timeline-date">1 – 30 Nisan</div>
+          <h4>Dosya Yönetimi, Geri Bildirim & Bildirim Modülleri</h4>
+          <p>Dosya yükleme/indirme, danışman geri bildirimleri, e-posta bildirimleri</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background: var(--red);"></div>
+        <div class="timeline-content">
+          <div class="timeline-date">1 – 10 Mayıs</div>
+          <h4>Test ve Entegrasyon</h4>
+          <p>Fonksiyonel testler, güvenlik testleri, entegrasyon testi</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background: var(--purple);"></div>
+        <div class="timeline-content">
+          <div class="timeline-date">11 – 20 Mayıs</div>
+          <h4>Dağıtım</h4>
+          <p>Sunucu yapılandırması, web server konfigürasyonu ve canlı ortama aktarım</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ SLIDE 9: END ═══════════ -->
+  <div class="slide end-slide" data-index="8">
+    <div class="aptys-logo" style="font-size: 64px; letter-spacing: 10px; margin-bottom: 16px;">APTYS</div>
+    <div class="slide-title" style="font-size: 36px;">Teşekkürler</div>
+    <p style="margin-top: 16px;">Sorularınız için hazırım.</p>
+    <div style="margin-top: 48px; color: rgba(255,255,255,0.4); font-size: 13px;">
+      Kütahya Sağlık Bilimleri Üniversitesi — Bitirme Projesi — 2026
+    </div>
+  </div>
+
+</div>
+
+<!-- NAVIGATION BAR -->
+<div class="nav-bar">
+  <button id="prevBtn" onclick="changeSlide(-1)">← Önceki</button>
+  <span class="nav-counter" id="navCounter">1 / 9</span>
+  <button id="nextBtn" onclick="changeSlide(1)">Sonraki →</button>
+</div>
+
+<script>
+  let current = 0;
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  const progressBar = document.getElementById('progressBar');
+  const navCounter = document.getElementById('navCounter');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  function updateSlide() {
+    slides.forEach((s, i) => {
+      s.classList.remove('active', 'prev');
+      if (i === current) s.classList.add('active');
+      else if (i < current) s.classList.add('prev');
+    });
+    progressBar.style.width = ((current + 1) / total * 100) + '%';
+    navCounter.textContent = (current + 1) + ' / ' + total;
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+  }
+
+  function changeSlide(dir) {
+    const next = current + dir;
+    if (next >= 0 && next < total) {
+      current = next;
+      updateSlide();
+    }
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+      e.preventDefault();
+      changeSlide(1);
+    }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      changeSlide(-1);
+    }
+  });
+
+  updateSlide();
+</script>
+
+</body>
+</html>

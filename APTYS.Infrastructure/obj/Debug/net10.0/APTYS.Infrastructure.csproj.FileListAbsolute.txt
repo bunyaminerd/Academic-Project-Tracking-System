@@ -1,0 +1,15 @@
+/Users/bunyaminerdogan/Documents/calismaAlani/BitirmeProjesi/APTYS.Infrastructure/bin/Debug/net10.0/APTYS.Infrastructure.deps.json
+/Users/bunyaminerdogan/Documents/calismaAlani/BitirmeProjesi/APTYS.Infrastructure/bin/Debug/net10.0/APTYS.Infrastructure.dll
+/Users/bunyaminerdogan/Documents/calismaAlani/BitirmeProjesi/APTYS.Infrastructure/bin/Debug/net10.0/APTYS.Infrastructure.pdb
+/Users/bunyaminerdogan/Documents/calismaAlani/BitirmeProjesi/APTYS.Infrastructure/bin/Debug/net10.0/APTYS.Core.dll
+/Users/bunyaminerdogan/Documents/calismaAlani/BitirmeProjesi/APTYS.Infrastructure/bin/Debug/net10.0/APTYS.Core.pdb
+/Users/bunyaminerdogan/Documents/calismaAlani/BitirmeProjesi/APTYS.Infrastructure/obj/Debug/net10.0/APTYS.Infrastructure.csproj.AssemblyReference.cache
+/Users/bunyaminerdogan/Documents/calismaAlani/BitirmeProjesi/APTYS.Infrastructure/obj/Debug/net10.0/APTYS.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+/Users/bunyaminerdogan/Documents/calismaAlani/BitirmeProjesi/APTYS.Infrastructure/obj/Debug/net10.0/APTYS.Infrastructure.AssemblyInfoInputs.cache
+/Users/bunyaminerdogan/Documents/calismaAlani/BitirmeProjesi/APTYS.Infrastructure/obj/Debug/net10.0/APTYS.Infrastructure.AssemblyInfo.cs
+/Users/bunyaminerdogan/Documents/calismaAlani/BitirmeProjesi/APTYS.Infrastructure/obj/Debug/net10.0/APTYS.Infrastructure.csproj.CoreCompileInputs.cache
+/Users/bunyaminerdogan/Documents/calismaAlani/BitirmeProjesi/APTYS.Infrastructure/obj/Debug/net10.0/APTYS.In.B7BF344D.Up2Date
+/Users/bunyaminerdogan/Documents/calismaAlani/BitirmeProjesi/APTYS.Infrastructure/obj/Debug/net10.0/APTYS.Infrastructure.dll
+/Users/bunyaminerdogan/Documents/calismaAlani/BitirmeProjesi/APTYS.Infrastructure/obj/Debug/net10.0/refint/APTYS.Infrastructure.dll
+/Users/bunyaminerdogan/Documents/calismaAlani/BitirmeProjesi/APTYS.Infrastructure/obj/Debug/net10.0/APTYS.Infrastructure.pdb
+/Users/bunyaminerdogan/Documents/calismaAlani/BitirmeProjesi/APTYS.Infrastructure/obj/Debug/net10.0/ref/APTYS.Infrastructure.dll
