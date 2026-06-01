@@ -333,4 +333,11 @@ public class DogrudanMesajService : IDogrudanMesajService
         OlusturulmaTarihi = m.OlusturulmaTarihi,
         Okundu = m.Okundu
     };
+
+    public async Task<int> OkunmamisMesajSayisiAsync(string kullaniciId, string rol)
+    {
+        if (rol is not ("Student" or "Advisor")) return 0;
+        return await _context.DogrudanMesajlar
+            .CountAsync(m => m.AliciId == kullaniciId && !m.AliciSilindi && !m.Okundu);
+    }
 }

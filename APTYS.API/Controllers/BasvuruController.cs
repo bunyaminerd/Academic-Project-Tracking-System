@@ -34,8 +34,15 @@ public class BasvuruController : ControllerBase
         if (string.IsNullOrEmpty(ogrenciId))
             return Unauthorized();
 
-        var sonuc = await _basvuruService.OlusturAsync(ogrenciId, dto);
-        return CreatedAtAction(nameof(OgrenciBasvurulari), new { }, sonuc);
+        try
+        {
+            var sonuc = await _basvuruService.OlusturAsync(ogrenciId, dto);
+            return CreatedAtAction(nameof(OgrenciBasvurulari), new { }, sonuc);
+        }
+        catch (InvalidOperationException ex)
+        {
+            return StatusCode(403, new { message = ex.Message });
+        }
     }
 
     [HttpGet("benim")]

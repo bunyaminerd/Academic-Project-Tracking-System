@@ -135,4 +135,15 @@ public class MesajController : ControllerBase
         if (!basarili) return BadRequest(new { message = hata });
         return NoContent();
     }
+
+    [HttpGet("okunmamis-sayisi")]
+    public async Task<IActionResult> OkunmamisMesajSayisi()
+    {
+        var kullaniciId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        var rol = User.FindFirstValue(ClaimTypes.Role);
+        if (string.IsNullOrEmpty(kullaniciId) || string.IsNullOrEmpty(rol)) return Unauthorized();
+
+        var sayi = await _mesajService.OkunmamisMesajSayisiAsync(kullaniciId, rol);
+        return Ok(new { sayi });
+    }
 }

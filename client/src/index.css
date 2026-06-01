@@ -403,6 +403,29 @@ a:hover {
   opacity: 0.8;
 }
 
+/* Sidebar okunmamış mesaj / duyuru badge */
+.sidebar-badge {
+  margin-left: auto;
+  background: #e53e3e;
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  line-height: 1;
+  animation: bildirim-pulse 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+.sidebar-link--active .sidebar-badge {
+  background: #fff;
+  color: var(--aptys-navy);
+}
+
 .sidebar-footer {
   padding: 1rem 1.5rem;
   border-top: 1px solid var(--aptys-border);

@@ -6,6 +6,7 @@
 /Users/bunyaminerdogan/Documents/calismaAlani/BitirmeProjesi/APTYS.Core/obj/Debug/net10.0/APTYS.Core.AssemblyInfoInputs.cache
 /Users/bunyaminerdogan/Documents/calismaAlani/BitirmeProjesi/APTYS.Core/obj/Debug/net10.0/APTYS.Core.AssemblyInfo.cs
 /Users/bunyaminerdogan/Documents/calismaAlani/BitirmeProjesi/APTYS.Core/obj/Debug/net10.0/APTYS.Core.csproj.CoreCompileInputs.cache
+/Users/bunyaminerdogan/Documents/calismaAlani/BitirmeProjesi/APTYS.Core/obj/Debug/net10.0/APTYS.Core.sourcelink.json
 /Users/bunyaminerdogan/Documents/calismaAlani/BitirmeProjesi/APTYS.Core/obj/Debug/net10.0/APTYS.Core.dll
 /Users/bunyaminerdogan/Documents/calismaAlani/BitirmeProjesi/APTYS.Core/obj/Debug/net10.0/refint/APTYS.Core.dll
 /Users/bunyaminerdogan/Documents/calismaAlani/BitirmeProjesi/APTYS.Core/obj/Debug/net10.0/APTYS.Core.pdb

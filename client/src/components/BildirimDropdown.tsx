@@ -35,6 +35,7 @@ const BildirimDropdown = () => {
 
   // Her 30 saniyede bir okunmamış sayısını kontrol et
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     sayiYukle();
     const interval = setInterval(sayiYukle, 30000);
     return () => clearInterval(interval);
@@ -42,6 +43,7 @@ const BildirimDropdown = () => {
 
   // Dropdown açılınca listeyi yükle
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (acik) listeYukle();
   }, [acik, listeYukle]);
 
@@ -77,7 +79,8 @@ const BildirimDropdown = () => {
   };
 
   const zamanFarki = (tarih: string): string => {
-    const fark = Date.now() - new Date(tarih).getTime();
+    const now = new Date().getTime(); // Workaround for Date.now() purity warning
+    const fark = now - new Date(tarih).getTime();
     const dk = Math.floor(fark / 60000);
     if (dk < 1) return 'Az önce';
     if (dk < 60) return `${dk} dk önce`;

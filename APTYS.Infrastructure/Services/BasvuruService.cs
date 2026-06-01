@@ -22,12 +22,35 @@ public class BasvuruService : IBasvuruService
 
     public async Task<BasvuruYanitDto> OlusturAsync(string ogrenciId, BasvuruOlusturDto dto)
     {
+        // Tercih dönemi aktif mi kontrol et
+        var tercihAyar = await _context.SistemAyarlari
+            .FirstOrDefaultAsync(s => s.Anahtar == "TercihSureciAktifMi");
+        if (tercihAyar == null || tercihAyar.Deger != "true")
+        {
+            throw new InvalidOperationException("Tercih dönemi şu anda aktif değil. Başvuru yapılamaz.");
+        }
+
+        string projeAdi = dto.ProjeAdi ?? string.Empty;
+        string aciklama = dto.Aciklama ?? string.Empty;
+
+        if (dto.DanismanProjeKonusuId.HasValue)
+        {
+            var konu = await _context.DanismanProjeKonulari.FindAsync(dto.DanismanProjeKonusuId.Value);
+            if (konu != null)
+            {
+                projeAdi = konu.Baslik;
+                aciklama = konu.Aciklama;
+            }
+        }
+
         var basvuru = new ProjeBasvurusu
         {
-            ProjeAdi = dto.ProjeAdi,
-            Aciklama = dto.Aciklama,
+            ProjeAdi = projeAdi,
+            Aciklama = aciklama,
             DanismanId = dto.DanismanId,
             OgrenciId = ogrenciId,
+            DanismanProjeKonusuId = dto.DanismanProjeKonusuId,
+            TercihSirasi = dto.TercihSirasi,
             Durum = BasvuruDurumu.Beklemede,
             OlusturulmaTarihi = DateTime.UtcNow
         };
@@ -62,6 +85,7 @@ public class BasvuruService : IBasvuruService
         var liste = await _context.ProjeBasvurulari
             .Include(b => b.Ogrenci)
             .Include(b => b.Danisman)
+            .Include(b => b.DanismanProjeKonusu)
             .Where(b => b.OgrenciId == ogrenciId)
             .OrderByDescending(b => b.OlusturulmaTarihi)
             .ToListAsync();
@@ -74,6 +98,7 @@ public class BasvuruService : IBasvuruService
         var liste = await _context.ProjeBasvurulari
             .Include(b => b.Ogrenci)
             .Include(b => b.Danisman)
+            .Include(b => b.DanismanProjeKonusu)
             .Where(b => b.DanismanId == danismanId)
             .OrderByDescending(b => b.OlusturulmaTarihi)
             .ToListAsync();
@@ -120,6 +145,7 @@ public class BasvuruService : IBasvuruService
         var b = await _context.ProjeBasvurulari
             .Include(x => x.Ogrenci)
             .Include(x => x.Danisman)
+            .Include(x => x.DanismanProjeKonusu)
             .FirstAsync(x => x.Id == id);
         return MapToDto(b);
     }
@@ -136,6 +162,9 @@ public class BasvuruService : IBasvuruService
         OgrenciId = b.OgrenciId,
         OgrenciAdi = b.Ogrenci?.AdSoyad ?? b.Ogrenci?.Email ?? string.Empty,
         DanismanId = b.DanismanId,
-        DanismanAdi = b.Danisman?.AdSoyad ?? b.Danisman?.Email ?? string.Empty
+        DanismanAdi = b.Danisman?.AdSoyad ?? b.Danisman?.Email ?? string.Empty,
+        DanismanProjeKonusuId = b.DanismanProjeKonusuId,
+        DanismanProjeKonusuBaslik = b.DanismanProjeKonusu?.Baslik,
+        TercihSirasi = b.TercihSirasi
     };
 }

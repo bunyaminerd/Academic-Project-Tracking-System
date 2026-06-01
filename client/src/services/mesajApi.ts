@@ -58,4 +58,7 @@ export const mesajApi = {
 
   konusmayiOkunduYap: (digerKullaniciId: string) =>
     api.patch(`/mesaj/konusma/${digerKullaniciId}/okundu`),
+
+  okunmamisSayisi: () =>
+    api.get<{ sayi: number }>('/mesaj/okunmamis-sayisi'),
 };

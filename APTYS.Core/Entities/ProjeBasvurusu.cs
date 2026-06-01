@@ -12,6 +12,11 @@ public class ProjeBasvurusu
     public DateTime OlusturulmaTarihi { get; set; } = DateTime.UtcNow;
     public DateTime? GuncellemeTarihi { get; set; }
 
+    public int TercihSirasi { get; set; } = 1;
+
+    public int? DanismanProjeKonusuId { get; set; }
+    public DanismanProjeKonusu? DanismanProjeKonusu { get; set; }
+
     public string OgrenciId { get; set; } = string.Empty;
     public Kullanici Ogrenci { get; set; } = null!;
 

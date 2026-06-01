@@ -82,6 +82,12 @@ const OgrencilerPage = () => {
                   >
                     Dosyalar
                   </Link>
+                  <Link
+                    to={`/dashboard/ogrenci/${o.ogrenciId}/notlar`}
+                    className="ogrenci-link-item"
+                  >
+                    Notlar
+                  </Link>
                 </div>
               </div>
             </div>

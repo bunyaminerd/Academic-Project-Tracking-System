@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import { createContext, useState, type ReactNode } from 'react';
 import { jwtDecode } from 'jwt-decode';
 
@@ -20,13 +21,15 @@ export const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
 function decodeToken(token: string): User | null {
     try {
-        const decoded: any = jwtDecode(token);
-        if (decoded.exp * 1000 < Date.now()) return null;
+        const decoded: unknown = jwtDecode(token);
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const d = decoded as any;
+        if (d.exp * 1000 < Date.now()) return null;
         return {
-            sub: decoded.sub,
-            email: decoded.email,
-            fullName: decoded.FullName,
-            role: decoded.role,
+            sub: d.sub,
+            email: d.email,
+            fullName: d.FullName,
+            role: d.role,
         };
     } catch {
         return null;

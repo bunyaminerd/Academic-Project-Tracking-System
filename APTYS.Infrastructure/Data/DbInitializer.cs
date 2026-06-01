@@ -36,13 +36,21 @@ public static class DbInitializer
         var email = config["SeedAdmin:Email"];
         var password = config["SeedAdmin:Password"];
 
+        System.Console.WriteLine($"[SeedAdmin] Checking seeding config. Email: '{email}', Password length: {(password != null ? password.Length.ToString() : "null")}");
+
         if (string.IsNullOrEmpty(email) || string.IsNullOrEmpty(password))
+        {
+            System.Console.WriteLine("[SeedAdmin] Seeding credentials are empty. Skipping.");
             return;
+        }
 
         var userManager = serviceProvider.GetRequiredService<UserManager<Kullanici>>();
         var kullanici = await userManager.FindByEmailAsync(email);
         if (kullanici != null)
+        {
+            System.Console.WriteLine($"[SeedAdmin] User with email '{email}' already exists. Skipping.");
             return;
+        }
 
         kullanici = new Kullanici
         {
@@ -56,6 +64,11 @@ public static class DbInitializer
         if (result.Succeeded)
         {
             await userManager.AddToRoleAsync(kullanici, RoleAdmin);
+            System.Console.WriteLine($"[SeedAdmin] Admin user '{email}' successfully seeded.");
+        }
+        else
+        {
+            System.Console.WriteLine($"[SeedAdmin] Failed to create admin user '{email}'. Errors: {string.Join(", ", result.Errors.Select(e => e.Description))}");
         }
     }
 }

@@ -135,6 +135,36 @@ namespace APTYS.Infrastructure.Migrations
                     b.ToTable("DanismanGeriBildirimleri", (string)null);
                 });
 
+            modelBuilder.Entity("APTYS.Core.Entities.DanismanProjeKonusu", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Aciklama")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<bool>("AktifMi")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Baslik")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("DanismanId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DanismanId");
+
+                    b.ToTable("DanismanProjeKonulari", (string)null);
+                });
+
             modelBuilder.Entity("APTYS.Core.Entities.DogrudanMesaj", b =>
                 {
                     b.Property<int>("Id")
@@ -262,6 +292,9 @@ namespace APTYS.Infrastructure.Migrations
                     b.Property<bool>("EmailConfirmed")
                         .HasColumnType("boolean");
 
+                    b.Property<int>("Kontenjan")
+                        .HasColumnType("integer");
+
                     b.Property<bool>("LockoutEnabled")
                         .HasColumnType("boolean");
 
@@ -326,6 +359,9 @@ namespace APTYS.Infrastructure.Migrations
                     b.Property<string>("DanismanNotu")
                         .HasColumnType("text");
 
+                    b.Property<int?>("DanismanProjeKonusuId")
+                        .HasColumnType("integer");
+
                     b.Property<int>("Durum")
                         .HasColumnType("integer");
 
@@ -343,9 +379,14 @@ namespace APTYS.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<int>("TercihSirasi")
+                        .HasColumnType("integer");
+
                     b.HasKey("Id");
 
                     b.HasIndex("DanismanId");
+
+                    b.HasIndex("DanismanProjeKonusuId");
 
                     b.HasIndex("OgrenciId");
 
@@ -450,6 +491,38 @@ namespace APTYS.Infrastructure.Migrations
                     b.ToTable("ProjeGorevler", (string)null);
                 });
 
+            modelBuilder.Entity("APTYS.Core.Entities.ProjeNotu", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Icerik")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("OgrenciId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("OlusturulmaTarihi")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("YazanId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("YazanId");
+
+                    b.HasIndex("OgrenciId", "OlusturulmaTarihi");
+
+                    b.ToTable("ProjeNotlari", (string)null);
+                });
+
             modelBuilder.Entity("APTYS.Core.Entities.RaporTalebi", b =>
                 {
                     b.Property<int>("Id")
@@ -519,6 +592,60 @@ namespace APTYS.Infrastructure.Migrations
                         .HasDatabaseName("RoleNameIndex");
 
                     b.ToTable("Roller", (string)null);
+                });
+
+            modelBuilder.Entity("APTYS.Core.Entities.SistemAyar", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Aciklama")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Anahtar")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Deger")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Anahtar")
+                        .IsUnique();
+
+                    b.ToTable("SistemAyarlari", (string)null);
+                });
+
+            modelBuilder.Entity("APTYS.Core.Entities.SistemDuyuru", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("AktifMi")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Baslik")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Mesaj")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("OlusturulmaTarihi")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("SistemDuyurular", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -676,6 +803,17 @@ namespace APTYS.Infrastructure.Migrations
                     b.Navigation("Rapor");
                 });
 
+            modelBuilder.Entity("APTYS.Core.Entities.DanismanProjeKonusu", b =>
+                {
+                    b.HasOne("APTYS.Core.Entities.Kullanici", "Danisman")
+                        .WithMany()
+                        .HasForeignKey("DanismanId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Danisman");
+                });
+
             modelBuilder.Entity("APTYS.Core.Entities.DogrudanMesaj", b =>
                 {
                     b.HasOne("APTYS.Core.Entities.Kullanici", "Alici")
@@ -730,6 +868,11 @@ namespace APTYS.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("APTYS.Core.Entities.DanismanProjeKonusu", "DanismanProjeKonusu")
+                        .WithMany()
+                        .HasForeignKey("DanismanProjeKonusuId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("APTYS.Core.Entities.Kullanici", "Ogrenci")
                         .WithMany()
                         .HasForeignKey("OgrenciId")
@@ -737,6 +880,8 @@ namespace APTYS.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Danisman");
+
+                    b.Navigation("DanismanProjeKonusu");
 
                     b.Navigation("Ogrenci");
                 });
@@ -777,6 +922,25 @@ namespace APTYS.Infrastructure.Migrations
                     b.Navigation("Basvuru");
 
                     b.Navigation("Ogrenci");
+                });
+
+            modelBuilder.Entity("APTYS.Core.Entities.ProjeNotu", b =>
+                {
+                    b.HasOne("APTYS.Core.Entities.Kullanici", "Ogrenci")
+                        .WithMany()
+                        .HasForeignKey("OgrenciId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("APTYS.Core.Entities.Kullanici", "Yazan")
+                        .WithMany()
+                        .HasForeignKey("YazanId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Ogrenci");
+
+                    b.Navigation("Yazan");
                 });
 
             modelBuilder.Entity("APTYS.Core.Entities.RaporTalebi", b =>

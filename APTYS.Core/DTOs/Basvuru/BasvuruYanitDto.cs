@@ -22,4 +22,7 @@ public class BasvuruYanitDto
     public string OgrenciAdi { get; set; } = string.Empty;
     public string DanismanId { get; set; } = string.Empty;
     public string DanismanAdi { get; set; } = string.Empty;
+    public int? DanismanProjeKonusuId { get; set; }
+    public string? DanismanProjeKonusuBaslik { get; set; }
+    public int TercihSirasi { get; set; }
 }

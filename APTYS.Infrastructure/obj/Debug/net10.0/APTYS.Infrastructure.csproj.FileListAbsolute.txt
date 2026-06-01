@@ -8,6 +8,7 @@
 /Users/bunyaminerdogan/Documents/calismaAlani/BitirmeProjesi/APTYS.Infrastructure/obj/Debug/net10.0/APTYS.Infrastructure.AssemblyInfoInputs.cache
 /Users/bunyaminerdogan/Documents/calismaAlani/BitirmeProjesi/APTYS.Infrastructure/obj/Debug/net10.0/APTYS.Infrastructure.AssemblyInfo.cs
 /Users/bunyaminerdogan/Documents/calismaAlani/BitirmeProjesi/APTYS.Infrastructure/obj/Debug/net10.0/APTYS.Infrastructure.csproj.CoreCompileInputs.cache
+/Users/bunyaminerdogan/Documents/calismaAlani/BitirmeProjesi/APTYS.Infrastructure/obj/Debug/net10.0/APTYS.Infrastructure.sourcelink.json
 /Users/bunyaminerdogan/Documents/calismaAlani/BitirmeProjesi/APTYS.Infrastructure/obj/Debug/net10.0/APTYS.In.B7BF344D.Up2Date
 /Users/bunyaminerdogan/Documents/calismaAlani/BitirmeProjesi/APTYS.Infrastructure/obj/Debug/net10.0/APTYS.Infrastructure.dll
 /Users/bunyaminerdogan/Documents/calismaAlani/BitirmeProjesi/APTYS.Infrastructure/obj/Debug/net10.0/refint/APTYS.Infrastructure.dll

@@ -20,6 +20,10 @@ public class ApplicationDbContext : IdentityDbContext<Kullanici, Rol, string>
     public DbSet<DanismanDuyurusu> DanismanDuyurulari => Set<DanismanDuyurusu>();
     public DbSet<Bildirim> Bildirimler => Set<Bildirim>();
     public DbSet<DogrudanMesaj> DogrudanMesajlar => Set<DogrudanMesaj>();
+    public DbSet<SistemAyar> SistemAyarlari => Set<SistemAyar>();
+    public DbSet<DanismanProjeKonusu> DanismanProjeKonulari => Set<DanismanProjeKonusu>();
+    public DbSet<SistemDuyuru> SistemDuyurular => Set<SistemDuyuru>();
+    public DbSet<ProjeNotu> ProjeNotlari => Set<ProjeNotu>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -46,6 +50,50 @@ public class ApplicationDbContext : IdentityDbContext<Kullanici, Rol, string>
                 .WithMany()
                 .HasForeignKey(b => b.DanismanId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(b => b.DanismanProjeKonusu)
+                .WithMany()
+                .HasForeignKey(b => b.DanismanProjeKonusuId)
+                .OnDelete(DeleteBehavior.SetNull);
+        });
+
+        builder.Entity<DanismanProjeKonusu>(entity =>
+        {
+            entity.ToTable("DanismanProjeKonulari");
+
+            entity.HasOne(p => p.Danisman)
+                .WithMany()
+                .HasForeignKey(p => p.DanismanId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        builder.Entity<SistemAyar>(entity =>
+        {
+            entity.ToTable("SistemAyarlari");
+            
+            entity.HasIndex(s => s.Anahtar).IsUnique();
+        });
+
+        builder.Entity<SistemDuyuru>(entity =>
+        {
+            entity.ToTable("SistemDuyurular");
+        });
+
+        builder.Entity<ProjeNotu>(entity =>
+        {
+            entity.ToTable("ProjeNotlari");
+
+            entity.HasOne(n => n.Ogrenci)
+                .WithMany()
+                .HasForeignKey(n => n.OgrenciId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(n => n.Yazan)
+                .WithMany()
+                .HasForeignKey(n => n.YazanId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasIndex(n => new { n.OgrenciId, n.OlusturulmaTarihi });
         });
 
         builder.Entity<HaftalikRapor>(entity =>

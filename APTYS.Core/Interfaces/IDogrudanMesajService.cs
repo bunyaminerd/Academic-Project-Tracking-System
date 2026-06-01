@@ -14,4 +14,5 @@ public interface IDogrudanMesajService
     Task<(bool basarili, string? hata)> MesajiSilAsync(string kullaniciId, string rol, int mesajId);
     Task<(bool basarili, string? hata)> MesajiGeriYukleAsync(string kullaniciId, string rol, int mesajId);
     Task<(bool basarili, string? hata)> KonusmayiOkunduYapAsync(string kullaniciId, string rol, string digerKullaniciId);
+    Task<int> OkunmamisMesajSayisiAsync(string kullaniciId, string rol);
 }

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("APTYS.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+41d1add414cb1508227c95d9c47310d110281ab5")]
 [assembly: System.Reflection.AssemblyProductAttribute("APTYS.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("APTYS.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

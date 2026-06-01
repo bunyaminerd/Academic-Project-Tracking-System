@@ -15,13 +15,22 @@ import OgrencilerPage from './pages/danisman/OgrencilerPage';
 import OgrenciRaporlariPage from './pages/danisman/OgrenciRaporlariPage';
 import ProjeGanttPage from './pages/ogrenci/ProjeGanttPage';
 import OgrenciGanttPage from './pages/danisman/OgrenciGanttPage';
+import OgrenciNotlariPage from './pages/danisman/OgrenciNotlariPage';
 import DosyalarPage from './pages/ogrenci/DosyalarPage';
 import OgrenciDosyalariPage from './pages/danisman/OgrenciDosyalariPage';
 import DuyurularPage from './pages/DuyurularPage';
 import MesajlarPage from './pages/MesajlarPage';
+import AdminAyarlarPage from './pages/admin/AdminAyarlarPage';
+import AdminDanismanlarPage from './pages/admin/AdminDanismanlarPage';
+import AdminOgrencilerPage from './pages/admin/AdminOgrencilerPage';
+import AdminDuyurularPage from './pages/admin/AdminDuyurularPage';
+import DanismanKonulariPage from './pages/danisman/DanismanKonulariPage';
+import TercihYapPage from './pages/ogrenci/TercihYapPage';
+import ProjeNotDefteri from './components/ProjeNotDefteri';
 import { useContext, useEffect, useState } from 'react';
 import { BasvuruDurumu, basvuruApi } from './services/basvuruApi';
 import { raporApi, onayliOgrencilerApi, type RaporYanitDto, type OnayliOgrenciDto } from './services/raporApi';
+import { sistemDuyuruApi, type SistemDuyuruDto } from './services/sistemDuyuruApi';
 import { ganttApi } from './services/ganttApi';
 import { geriBildirimApi, type GeriBildirimYanitDto, durumRengi } from './services/geriBildirimApi';
 
@@ -39,6 +48,7 @@ function DashboardHome() {
   const [onayliProjesi, setOnayliProjesi] = useState<boolean | null>(null);
   const [widgetYukleniyor, setWidgetYukleniyor] = useState(true);
   const [widgetHata, setWidgetHata] = useState('');
+  const [sistemDuyurulari, setSistemDuyurulari] = useState<SistemDuyuruDto[]>([]);
 
   const [ogrenciToplamGorev, setOgrenciToplamGorev] = useState(0);
   const [ogrenciTamamlananGorev, setOgrenciTamamlananGorev] = useState(0);
@@ -57,6 +67,10 @@ function DashboardHome() {
       setWidgetYukleniyor(true);
       setWidgetHata('');
       try {
+        sistemDuyuruApi.getAktifler().then(res => {
+          if (aktif) setSistemDuyurulari(res.data);
+        }).catch(() => {});
+
         if (isStudent) {
           const [basvuruRes, raporRes, gorevRes] = await Promise.all([
             basvuruApi.beniminkileriGetir(),
@@ -293,6 +307,12 @@ function DashboardHome() {
             </div>
           )}
         </div>
+
+        {isStudent && (
+          <div style={{ height: '100%' }}>
+            <ProjeNotDefteri ogrenciId={auth?.user?.sub || ''} />
+          </div>
+        )}
       </div>
 
       {widgetHata && <div className="alert alert--error" style={{ marginTop: '1rem' }}>{widgetHata}</div>}
@@ -304,6 +324,31 @@ function DashboardHome() {
         </div>
       ) : (
         <div className="dashboard-rich-grid">
+          {sistemDuyurulari.length > 0 && (
+            <div className="aptys-card" style={{ gridColumn: '1 / -1', borderLeft: '4px solid #1a56a0', background: 'linear-gradient(135deg, #ebf8ff 0%, #dbeafe 100%)', boxShadow: '0 2px 12px rgba(26,86,160,0.08)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
+                <img src="/ksbu.jpg" alt="KSBÜ" style={{ width: '36px', height: '36px', objectFit: 'contain', borderRadius: '6px', flexShrink: 0 }} />
+                <div>
+                  <h3 style={{ margin: 0, color: '#1a56a0', fontSize: '0.95rem', fontWeight: 700 }}>
+                    Kütahya Sağlık Bilimleri Üniversitesi Duyurusu
+                  </h3>
+                  <span style={{ fontSize: '0.75rem', color: '#4a7fc1' }}>Akademik Proje Takip Sistemi (APTYS)</span>
+                </div>
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                {sistemDuyurulari.map(d => (
+                  <div key={d.id} style={{ borderTop: '1px solid rgba(26,86,160,0.12)', paddingTop: '0.75rem' }}>
+                    <strong style={{ display: 'block', color: '#1a365d', fontSize: '0.95rem' }}>{d.baslik}</strong>
+                    <p style={{ margin: '0.3rem 0 0.2rem', color: '#2d4a7a' }}>{d.mesaj}</p>
+                    <small style={{ color: '#6b8fba', fontSize: '0.75rem' }}>
+                      📅 {new Date(d.olusturulmaTarihi!).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })}
+                    </small>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           {isStudent && onayliProjesi && (
             <>
               <div className="aptys-card dashboard-stat-card">
@@ -453,10 +498,17 @@ function App() {
               <Route path="/dashboard/ogrenci/:ogrenciId/raporlar" element={<OgrenciRaporlariPage />} />
               <Route path="/dashboard/proje-gantt" element={<ProjeGanttPage />} />
               <Route path="/dashboard/ogrenci/:ogrenciId/gantt" element={<OgrenciGanttPage />} />
+              <Route path="/dashboard/ogrenci/:ogrenciId/notlar" element={<OgrenciNotlariPage />} />
               <Route path="/dashboard/dosyalarim" element={<DosyalarPage />} />
               <Route path="/dashboard/ogrenci/:ogrenciId/dosyalar" element={<OgrenciDosyalariPage />} />
               <Route path="/dashboard/mesajlar" element={<MesajlarPage />} />
               <Route path="/dashboard/duyurular" element={<DuyurularPage />} />
+              <Route path="/dashboard/ayarlar" element={<AdminAyarlarPage />} />
+              <Route path="/dashboard/admin/danismanlar" element={<AdminDanismanlarPage />} />
+              <Route path="/dashboard/admin/ogrenciler" element={<AdminOgrencilerPage />} />
+              <Route path="/dashboard/admin/duyurular" element={<AdminDuyurularPage />} />
+              <Route path="/dashboard/havuzum" element={<DanismanKonulariPage />} />
+              <Route path="/dashboard/tercih-yap" element={<TercihYapPage />} />
             </Route>
           </Route>
 
